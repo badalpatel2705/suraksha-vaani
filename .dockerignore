@@ -1,0 +1,14 @@
+node_modules
+dist
+dist-ssr
+.git
+.gitignore
+.vscode
+.idea
+*.log
+.env
+.env.*
+*.pem
+*.key
+coverage
+.DS_Store

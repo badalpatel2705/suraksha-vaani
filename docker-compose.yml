@@ -1,0 +1,23 @@
+services:
+  suraksha-vaani:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: suraksha-vaani-web
+    ports:
+      - "5173:80"
+    environment:
+      NODE_ENV: production
+    networks:
+      - suraksha-net
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+    restart: unless-stopped
+
+networks:
+  suraksha-net:
+    driver: bridge
